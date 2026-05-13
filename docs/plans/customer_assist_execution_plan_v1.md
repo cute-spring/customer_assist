@@ -105,3 +105,19 @@ Next allowed phase: `P0-2`
 - Gate decision: `PASS`
 
 Next allowed phase: `P0-3`
+
+## P0-3 Execution Evidence (2026-05-13)
+- `pytest -q tests/test_intent_decision.py tests/test_slot_extractor.py tests/test_turns_pipeline.py` -> PASS
+  - result: `3 passed`
+- `pytest -q tests` -> PASS
+  - result: `8 passed`
+- Dialogue progression verification -> PASS (`tests/test_turns_pipeline.py`)
+  - `我转账转不出去` -> `transfer_failure_general`/`account_transfer_restriction`
+  - `提示账户存在安全风险` -> `risk_control_account_limit`
+  - `我今天换了新手机登录` -> `risk_control_new_device_transfer_limit`
+  - `能不能马上解除` -> primary intent unchanged, `customer_goal=release_limit`
+- Debug contract check -> PASS
+  - includes `query_text`, candidates, `switch_reason`, and `full_transcript_sent_to_model=false`
+- Gate decision: `PASS`
+
+Next allowed phase: `P0-4`
