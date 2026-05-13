@@ -1,0 +1,12 @@
+{
+  "slots": [
+    "channel",
+    "error_message",
+    "new_device_login",
+    "all_transfer_failed",
+    "amount",
+    "face_verification_done",
+    "mobile_changed",
+    "customer_goal"
+  ]
+}
