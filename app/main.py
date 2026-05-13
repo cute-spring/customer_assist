@@ -4,12 +4,14 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.api.admin import router as admin_router
 from app.api.sessions import router as sessions_router
 from app.schemas import HealthResponse
 from app.settings import settings
 
 app = FastAPI(title=settings.app_name)
 app.include_router(sessions_router)
+app.include_router(admin_router)
 
 FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")

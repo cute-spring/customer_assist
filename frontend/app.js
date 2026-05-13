@@ -39,6 +39,9 @@ const els = {
   vectorCandidates: document.getElementById("vector-candidates"),
   mergedCandidates: document.getElementById("merged-candidates"),
   rerankedCandidates: document.getElementById("reranked-candidates"),
+  whySelected: document.getElementById("why-selected"),
+  whyNotOthers: document.getElementById("why-not-others"),
+  debugMissingSlots: document.getElementById("debug-missing-slots"),
   switchReason: document.getElementById("switch-reason"),
   transcriptFlag: document.getElementById("transcript-flag"),
 };
@@ -91,6 +94,9 @@ function renderResponse() {
     renderList(els.vectorCandidates, []);
     renderList(els.mergedCandidates, []);
     renderList(els.rerankedCandidates, []);
+    renderList(els.whySelected, []);
+    renderList(els.whyNotOthers, []);
+    renderList(els.debugMissingSlots, []);
     els.switchReason.textContent = "-";
     els.transcriptFlag.textContent = "-";
     return;
@@ -132,6 +138,11 @@ function renderResponse() {
   renderList(els.rerankedCandidates, debug.reranked_candidates || [], (item) => {
     return `<code>${item.intent_id}</code> rerank=${item.rerank_score}`;
   });
+  renderList(els.whySelected, (debug.explanation && debug.explanation.why_selected) || []);
+  renderList(els.whyNotOthers, (debug.explanation && debug.explanation.why_not_others) || [], (item) => {
+    return `<code>${item.intent_id}</code> ${item.reason}`;
+  });
+  renderList(els.debugMissingSlots, conv.missing_slots || []);
   els.switchReason.textContent = debug.switch_reason || "-";
   els.transcriptFlag.textContent = String(debug.full_transcript_sent_to_model);
 }

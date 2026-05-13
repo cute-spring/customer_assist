@@ -13,7 +13,7 @@ from app.services.intent_decision_lite import IntentDecisionLite
 from app.services.intent_index_builder import IntentIndexBuilder
 from app.services.keyword_recall import KeywordRecallService
 from app.services.reranking_service import RerankingService
-from app.services.runtime import state_manager, transcript_store
+from app.services.runtime import feedback_store, state_manager, transcript_store
 from app.services.slot_extractor import SlotExtractor
 from app.services.vector_recall import VectorRecallService
 
@@ -23,6 +23,12 @@ router = APIRouter(tags=['sessions'])
 class TurnIn(BaseModel):
     speaker: str
     text: str
+
+
+class FeedbackBody(BaseModel):
+    state_version: int
+    displayed_intent: str
+    feedback: dict
 
 
 INDEX_DIR = Path(__file__).resolve().parents[2] / 'data' / 'index'
@@ -66,6 +72,19 @@ def get_transcript(session_id: str) -> dict:
     except KeyError as exc:
         raise HTTPException(status_code=404, detail='session not found') from exc
     return {'session_id': session_id, 'turns': transcript_store.get_full_transcript(session_id)}
+
+
+@router.post('/sessions/{session_id}/feedback')
+def submit_feedback(session_id: str, body: FeedbackBody) -> dict:
+    try:
+        state_manager.get_state(session_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail='session not found') from exc
+
+    payload = body.model_dump()
+    payload['session_id'] = session_id
+    feedback_store.append(session_id, payload)
+    return {'session_id': session_id, 'saved': True}
 
 
 @router.post('/sessions/{session_id}/turns')

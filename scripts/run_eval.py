@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -20,15 +21,18 @@ def _slot_value(slots: dict, key: str):
     return slot
 
 
-def run_eval(cases_path: Path) -> dict:
+def run_eval(cases_path: Path, debug_output_dir: Path | None = None) -> dict:
     cases = json.loads(cases_path.read_text(encoding="utf-8"))
     client = TestClient(app)
+    if debug_output_dir is not None:
+        debug_output_dir.mkdir(parents=True, exist_ok=True)
 
     top1_hits = 0
     top3_hits = 0
     slot_total = 0
     slot_hits = 0
     failed_cases = []
+    confusion_counter: Counter[tuple[str, str]] = Counter()
 
     for case in cases:
         session_id = client.post("/sessions").json()["session_id"]
@@ -72,14 +76,37 @@ def run_eval(cases_path: Path) -> dict:
                     "slot_mismatches": mismatched_slots,
                 }
             )
+            confusion_counter[(expected_intent, predicted_intent)] += 1
+
+        if debug_output_dir is not None:
+            case_id = case.get("case_id", f"case_{len(confusion_counter)}")
+            (debug_output_dir / f"{case_id}.json").write_text(
+                json.dumps(
+                    {
+                        "case": case,
+                        "predicted_intent": predicted_intent,
+                        "top3_candidates": candidates,
+                        "slots": predicted_slots,
+                        "debug": final_turn.get("debug", {}),
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
 
     total_cases = len(cases)
+    confusion_pairs = [
+        {"expected_intent": expected, "predicted_intent": predicted, "count": count}
+        for (expected, predicted), count in confusion_counter.most_common()
+    ]
     return {
         "total_cases": total_cases,
         "top1_accuracy": round(top1_hits / total_cases, 4) if total_cases else 0.0,
         "top3_hit_rate": round(top3_hits / total_cases, 4) if total_cases else 0.0,
         "slot_accuracy": round(slot_hits / slot_total, 4) if slot_total else 1.0,
         "failed_cases": failed_cases,
+        "confusion_pairs": confusion_pairs,
     }
 
 
@@ -90,9 +117,15 @@ def main() -> int:
         default=str(ROOT / "examples" / "eval_cases.json"),
         help="Path to eval case JSON file.",
     )
+    parser.add_argument(
+        "--debug-output-dir",
+        default=None,
+        help="Optional output directory for per-case debug JSON files.",
+    )
     args = parser.parse_args()
 
-    result = run_eval(Path(args.cases))
+    debug_output_dir = Path(args.debug_output_dir) if args.debug_output_dir else None
+    result = run_eval(Path(args.cases), debug_output_dir=debug_output_dir)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
