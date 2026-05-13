@@ -90,3 +90,18 @@ Next allowed phase: `P0-1`
 - Gate decision: `PASS`
 
 Next allowed phase: `P0-2`
+
+## P0-2 Execution Evidence (2026-05-13)
+- `pytest -q tests/test_context_builder.py tests/test_candidate_merger.py tests/test_p0_2_pipeline.py` -> PASS
+  - result: `3 passed`
+- `python scripts/build_intent_index.py` -> PASS
+  - result:
+    - `intent_count=10`
+    - `keyword_index_status=success`
+    - `vector_index_status=success`
+    - `embedding_mode=fallback`
+- Sample query top3 check (`手机银行，今天换了新手机登录，然后转账提示账户存在安全风险`) -> PASS
+  - top3: `risk_control_new_device_transfer_limit`, `risk_control_account_limit`, `account_transfer_restriction`
+- Gate decision: `PASS`
+
+Next allowed phase: `P0-3`

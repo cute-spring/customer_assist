@@ -1,0 +1,133 @@
+{
+  "transfer_failure_general": {
+    "keywords": [
+      "转账",
+      "失败",
+      "转不出去"
+    ],
+    "strong_triggers": [
+      "转账失败"
+    ],
+    "exclusion_keywords": [
+      "登录失败"
+    ]
+  },
+  "account_transfer_restriction": {
+    "keywords": [
+      "账户",
+      "限制",
+      "转账"
+    ],
+    "strong_triggers": [
+      "账户受限"
+    ],
+    "exclusion_keywords": [
+      "收款人"
+    ]
+  },
+  "risk_control_account_limit": {
+    "keywords": [
+      "风控",
+      "安全风险",
+      "限制交易"
+    ],
+    "strong_triggers": [
+      "安全风险"
+    ],
+    "exclusion_keywords": [
+      "收款人错误"
+    ]
+  },
+  "risk_control_new_device_transfer_limit": {
+    "keywords": [
+      "新手机",
+      "新设备",
+      "安全风险",
+      "手机银行"
+    ],
+    "strong_triggers": [
+      "换了新手机",
+      "新设备登录"
+    ],
+    "exclusion_keywords": [
+      "日限额"
+    ]
+  },
+  "daily_transfer_limit": {
+    "keywords": [
+      "日限额",
+      "累计额度",
+      "超限"
+    ],
+    "strong_triggers": [
+      "今日限额"
+    ],
+    "exclusion_keywords": [
+      "新手机"
+    ]
+  },
+  "account_freeze_status": {
+    "keywords": [
+      "冻结",
+      "账户状态"
+    ],
+    "strong_triggers": [
+      "账户冻结"
+    ],
+    "exclusion_keywords": [
+      "登录"
+    ]
+  },
+  "mobile_banking_login_issue": {
+    "keywords": [
+      "手机银行",
+      "登录",
+      "失败"
+    ],
+    "strong_triggers": [
+      "登录不上"
+    ],
+    "exclusion_keywords": [
+      "转账"
+    ]
+  },
+  "mobile_banking_password_reset": {
+    "keywords": [
+      "密码",
+      "重置",
+      "手机银行"
+    ],
+    "strong_triggers": [
+      "忘记密码"
+    ],
+    "exclusion_keywords": [
+      "转账"
+    ]
+  },
+  "transfer_record_query": {
+    "keywords": [
+      "转账记录",
+      "流水",
+      "查询"
+    ],
+    "strong_triggers": [
+      "查转账记录"
+    ],
+    "exclusion_keywords": [
+      "失败"
+    ]
+  },
+  "transfer_recipient_issue": {
+    "keywords": [
+      "收款人",
+      "添加",
+      "信息错误"
+    ],
+    "strong_triggers": [
+      "收款人添加不了"
+    ],
+    "exclusion_keywords": [
+      "安全风险"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "transfer_failure_general": [
+    "转账失败"
+  ],
+  "account_transfer_restriction": [
+    "账户受限"
+  ],
+  "risk_control_account_limit": [
+    "安全风险"
+  ],
+  "risk_control_new_device_transfer_limit": [
+    "换了新手机",
+    "新设备登录"
+  ],
+  "daily_transfer_limit": [
+    "今日限额"
+  ],
+  "account_freeze_status": [
+    "账户冻结"
+  ],
+  "mobile_banking_login_issue": [
+    "登录不上"
+  ],
+  "mobile_banking_password_reset": [
+    "忘记密码"
+  ],
+  "transfer_record_query": [
+    "查转账记录"
+  ],
+  "transfer_recipient_issue": [
+    "收款人添加不了"
+  ]
+}

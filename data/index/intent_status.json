@@ -1,0 +1,12 @@
+{
+  "transfer_failure_general": "active",
+  "account_transfer_restriction": "active",
+  "risk_control_account_limit": "active",
+  "risk_control_new_device_transfer_limit": "active",
+  "daily_transfer_limit": "active",
+  "account_freeze_status": "active",
+  "mobile_banking_login_issue": "active",
+  "mobile_banking_password_reset": "active",
+  "transfer_record_query": "active",
+  "transfer_recipient_issue": "active"
+}
