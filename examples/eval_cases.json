@@ -1,0 +1,70 @@
+[
+  {
+    "case_id": "case_transfer_failure_general",
+    "turns": [{"speaker": "customer", "text": "我转账失败了"}],
+    "expected_primary_intent": "transfer_failure_general",
+    "expected_slots": {}
+  },
+  {
+    "case_id": "case_account_transfer_restriction",
+    "turns": [{"speaker": "customer", "text": "账户受限不能转账"}],
+    "expected_primary_intent": "account_transfer_restriction",
+    "expected_slots": {}
+  },
+  {
+    "case_id": "case_risk_control_account_limit",
+    "turns": [{"speaker": "customer", "text": "提示存在安全风险"}],
+    "expected_primary_intent": "risk_control_account_limit",
+    "expected_slots": {"error_message": "security_risk_limit"}
+  },
+  {
+    "case_id": "case_new_device_transfer_limit",
+    "turns": [{"speaker": "customer", "text": "换了新手机后转不出去"}],
+    "expected_primary_intent": "risk_control_new_device_transfer_limit",
+    "expected_slots": {"new_device_login": true}
+  },
+  {
+    "case_id": "case_daily_transfer_limit",
+    "turns": [{"speaker": "customer", "text": "超过今日限额"}],
+    "expected_primary_intent": "daily_transfer_limit",
+    "expected_slots": {}
+  },
+  {
+    "case_id": "case_account_freeze_status",
+    "turns": [{"speaker": "customer", "text": "我账户是不是被冻结了"}],
+    "expected_primary_intent": "account_freeze_status",
+    "expected_slots": {}
+  },
+  {
+    "case_id": "case_mobile_banking_login_issue",
+    "turns": [{"speaker": "customer", "text": "手机银行登录不上"}],
+    "expected_primary_intent": "mobile_banking_login_issue",
+    "expected_slots": {"channel": "mobile_banking"}
+  },
+  {
+    "case_id": "case_mobile_banking_password_reset",
+    "turns": [{"speaker": "customer", "text": "忘记登录密码"}],
+    "expected_primary_intent": "mobile_banking_password_reset",
+    "expected_slots": {}
+  },
+  {
+    "case_id": "case_transfer_record_query",
+    "turns": [{"speaker": "customer", "text": "帮我查一下转账记录"}],
+    "expected_primary_intent": "transfer_record_query",
+    "expected_slots": {}
+  },
+  {
+    "case_id": "case_multi_turn_release_limit",
+    "turns": [
+      {"speaker": "customer", "text": "提示账户存在安全风险"},
+      {"speaker": "customer", "text": "我今天换了新手机登录"},
+      {"speaker": "customer", "text": "能不能马上解除"}
+    ],
+    "expected_primary_intent": "risk_control_new_device_transfer_limit",
+    "expected_slots": {
+      "error_message": "security_risk_limit",
+      "new_device_login": true,
+      "customer_goal": "release_limit"
+    }
+  }
+]
