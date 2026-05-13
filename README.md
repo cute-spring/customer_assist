@@ -3,8 +3,8 @@
 Customer intent recognition assistant MVP0+ for customer support scenarios.
 
 ## Current Phase
-- Implemented: `P0-0`, `P0-1`, `P0-2`
-- Next: `P0-3`
+- Implemented: `P0-0`, `P0-1`, `P0-2`, `P0-3`, `P0-4`
+- Next: `P0-5`
 
 ## Quick Start
 
@@ -48,15 +48,19 @@ Expected response:
 
 6. Open frontend demo page:
 
-- Open `frontend/index.html` in browser.
+```bash
+open http://127.0.0.1:8000/
+```
 
 ## Implemented APIs
+- `GET /`
 - `GET /health`
 - `POST /sessions`
 - `GET /sessions/{session_id}/state`
 - `POST /sessions/{session_id}/state/patch`
 - `POST /sessions/{session_id}/transcript`
 - `GET /sessions/{session_id}/transcript`
+- `POST /sessions/{session_id}/turns`
 
 ## Implemented P0-2 Services
 - `ContextBuilder`
@@ -65,6 +69,10 @@ Expected response:
 - `VectorRecallService` (fallback cosine)
 - `CandidateMerger`
 - `RerankingService` (fallback weighted scoring)
+
+## Implemented P0-3 / P0-4
+- Turn orchestration with intent decision, slot extraction, agent assist, and debug trace
+- Web demo UI with three panels, session creation, turn input, and sample dialogue replay
 
 ## Environment
 

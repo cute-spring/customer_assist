@@ -121,3 +121,22 @@ Next allowed phase: `P0-3`
 - Gate decision: `PASS`
 
 Next allowed phase: `P0-4`
+
+## P0-4 Execution Evidence (2026-05-13)
+- `pytest -q tests/test_frontend_demo.py` -> PASS
+  - result: `2 passed`
+- `pytest -q tests` -> PASS
+  - result: `10 passed`
+- Live server smoke check -> PASS
+  - `GET /` served the demo page at `http://127.0.0.1:8000/`
+  - `/static/app.js` and `/static/style.css` served successfully
+- Browser demo verification -> PASS
+  - three-column layout rendered in Chrome
+  - `Load Sample Dialogue` replayed all 4 turns
+  - state progressed to `state_version=5`
+  - final primary intent remained `risk_control_new_device_transfer_limit`
+  - final slots included `customer_goal=release_limit`
+  - debug flag showed `full_transcript_sent_to_model=false`
+- Gate decision: `PASS`
+
+Next allowed phase: `P0-5`
