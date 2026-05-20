@@ -1,0 +1,10 @@
+[
+  {"speaker": "customer", "text": "我昨晚转账一直显示处理中，到现在还没到账。"},
+  {"speaker": "agent", "text": "我帮您查一下。请问是行内转账还是跨行转账？"},
+  {"speaker": "customer", "text": "跨行转账，金额两万。"},
+  {"speaker": "agent", "text": "了解，转账页面是否有失败提示还是仅显示处理中？"},
+  {"speaker": "customer", "text": "没有失败提示，就是处理中。"},
+  {"speaker": "agent", "text": "好的，跨行在清算时段可能延迟，我先确认交易状态和清算节点。"},
+  {"speaker": "customer", "text": "我比较着急，这笔款今天必须到账。"},
+  {"speaker": "agent", "text": "明白，我会为您加急登记并给出预计完成时间与后续跟进方式。"}
+]

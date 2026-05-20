@@ -1,0 +1,47 @@
+{
+  "record_id": "drill-20260520-local-001",
+  "environment": "local-dev",
+  "drill_date": "2026-05-20",
+  "executed_by": "local-dev-operator",
+  "owner_role": "Runtime engineer",
+  "drill_type": "provider_failure",
+  "scenario": "Run fallback-only validation path in local-dev",
+  "commands_executed": [
+    "pytest -q tests/test_architecture_boundaries.py",
+    "python scripts/run_eval.py --cases examples/eval_cases.json"
+  ],
+  "observations": {
+    "vector_status_observed": "local_eval_generated",
+    "rerank_status_observed": "local_eval_generated",
+    "state_integrity_ok": true,
+    "eval_completed": true,
+    "notes": "...........                                                              [100%]\n11 passed in 0.05s"
+  },
+  "slo_observations": {
+    "turn_error_rate": 0.0,
+    "p95_latency_ms": 0,
+    "notes": "Local evidence only; replace with staging/prod telemetry."
+  },
+  "release_gate_result": {
+    "can_release": true,
+    "reason": "Local architecture guard and eval completed."
+  },
+  "rollback_check": {
+    "rollback_triggered": false,
+    "rollback_duration_minutes": 0,
+    "rollback_notes": "No rollback in local evidence generation run."
+  },
+  "passed_minimum_bar": true,
+  "followup_actions": [
+    "Run the same drill in staging/prod and replace local metrics with real telemetry.",
+    "Attach dashboard/log links to production drill record."
+  ],
+  "evidence_links": [
+    "local:///Users/gavinzhang/ws-ai-recharge-2026/customer_assist/examples/eval_cases.json"
+  ],
+  "approvals": {
+    "runtime_owner": "local-dev-operator",
+    "governance_owner": "TBD",
+    "quality_owner": "TBD"
+  }
+}

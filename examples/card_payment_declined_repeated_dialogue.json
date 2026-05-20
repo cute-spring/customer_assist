@@ -1,0 +1,10 @@
+[
+  {"speaker": "customer", "text": "我今天刷卡连续被拒了三次，昨晚还正常。"},
+  {"speaker": "agent", "text": "我来帮您排查，辛苦您说下是线下POS还是线上支付？"},
+  {"speaker": "customer", "text": "线下POS，超市和加油站都不行。"},
+  {"speaker": "agent", "text": "明白了，系统有没有提示具体错误，比如交易受限或余额不足？"},
+  {"speaker": "customer", "text": "提示交易受限，不是余额不足。"},
+  {"speaker": "agent", "text": "好的，近期是否更换过手机或在新设备登录过手机银行？"},
+  {"speaker": "customer", "text": "昨天刚换了新手机并登录过。"},
+  {"speaker": "agent", "text": "了解，这类场景可能触发安全校验，我先协助您走核验和解除流程。"}
+]

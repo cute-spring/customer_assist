@@ -4,8 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.services.intent_config_loader import IntentConfigLoader
-from app.services.intent_config_validator import IntentConfigValidator
+from app.runtime_infrastructure.config.intent_config_loader import IntentConfigLoader
+from app.intent_ops_governance.review.intent_config_validator import IntentConfigValidator
 
 
 if __name__ == '__main__':

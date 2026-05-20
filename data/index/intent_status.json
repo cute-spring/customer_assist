@@ -8,5 +8,10 @@
   "mobile_banking_login_issue": "active",
   "mobile_banking_password_reset": "active",
   "transfer_record_query": "active",
-  "transfer_recipient_issue": "active"
+  "transfer_recipient_issue": "active",
+  "card_payment_declined_repeated": "active",
+  "lost_card_emergency_freeze": "active",
+  "password_reset_sms_not_received": "active",
+  "recipient_name_mismatch": "active",
+  "transfer_pending_timeout": "active"
 }

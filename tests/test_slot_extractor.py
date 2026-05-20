@@ -2,7 +2,7 @@ import sys
 
 sys.path.insert(0, '/Users/gavinzhang/ws-ai-recharge-2026/customer_assist')
 
-from app.services.slot_extractor import SlotExtractor
+from app.runtime_core.decision.slot_extractor import SlotExtractor
 
 
 def test_extract_required_slots_from_text():

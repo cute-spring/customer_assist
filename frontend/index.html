@@ -34,7 +34,18 @@
             <div class="actions">
               <button id="create-session">Create Session</button>
               <button id="send-turn" class="secondary">Send Turn</button>
-              <button id="load-sample" class="warm">Load Sample Dialogue</button>
+              <select id="sample-dialogue-select"></select>
+              <button id="load-sample" class="warm">Start Sample</button>
+              <button id="sample-prev-turn">Previous Turn</button>
+              <button id="sample-next-turn" class="secondary">Next Turn</button>
+            </div>
+            <div class="sample-editor">
+              <input id="sample-name" type="text" placeholder="New sample name" />
+              <textarea
+                id="sample-json"
+                placeholder='Paste sample turns JSON: [{"speaker":"customer","text":"..."}, ...]'
+              ></textarea>
+              <button id="add-sample" class="secondary">Add Sample Dialogue</button>
             </div>
             <p class="status-line" id="status-line">Ready.</p>
           </div>
@@ -102,12 +113,16 @@
               <span class="label">Debug Trace</span>
               <p><strong>Query Text:</strong></p>
               <pre id="query-text">-</pre>
+              <p><strong>Vector Status:</strong> <span id="vector-status">-</span></p>
+              <p><strong>Vector Error:</strong> <span id="vector-error">-</span></p>
               <p><strong>Keyword Candidates</strong></p>
               <ul class="detail-list" id="keyword-candidates"></ul>
               <p><strong>Vector Candidates</strong></p>
               <ul class="detail-list" id="vector-candidates"></ul>
               <p><strong>Merged Candidates</strong></p>
               <ul class="detail-list" id="merged-candidates"></ul>
+              <p><strong>Rerank Status:</strong> <span id="rerank-status">-</span></p>
+              <p><strong>Rerank Error:</strong> <span id="rerank-error">-</span></p>
               <p><strong>Reranked Candidates</strong></p>
               <ul class="detail-list" id="reranked-candidates"></ul>
               <p><strong>Why Selected</strong></p>

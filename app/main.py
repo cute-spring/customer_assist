@@ -4,8 +4,8 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.admin import router as admin_router
-from app.api.sessions import router as sessions_router
+from app.api.ops.admin import router as admin_router
+from app.api.runtime.sessions import router as sessions_router
 from app.schemas import HealthResponse
 from app.settings import settings
 
@@ -25,3 +25,8 @@ def health() -> HealthResponse:
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/admin-ui")
+def admin_ui() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "admin.html")

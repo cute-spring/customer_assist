@@ -1,0 +1,48 @@
+{
+  "record_id": "drill-20260520-staging-001",
+  "environment": "staging",
+  "drill_date": "2026-05-20",
+  "executed_by": "gavinzhang",
+  "owner_role": "Oncall/infra owner",
+  "drill_type": "provider_failure",
+  "scenario": "staging provider timeout drill with fallback path validation",
+  "commands_executed": [
+    "pytest -q",
+    "python scripts/run_eval.py --cases examples/eval_cases.json"
+  ],
+  "observations": {
+    "vector_status_observed": "provider_timeout_then_fallback_success",
+    "rerank_status_observed": "provider_error_then_fallback_success",
+    "state_integrity_ok": true,
+    "eval_completed": true,
+    "notes": ""
+  },
+  "slo_observations": {
+    "turn_error_rate": 0.01,
+    "p95_latency_ms": 842.0,
+    "notes": "Measured from staging synthetic drill window"
+  },
+  "release_gate_result": {
+    "can_release": true,
+    "reason": "Staging drill passed with bounded latency/error"
+  },
+  "rollback_check": {
+    "rollback_triggered": false,
+    "rollback_duration_minutes": 0.0,
+    "rollback_notes": ""
+  },
+  "passed_minimum_bar": true,
+  "followup_actions": [
+    "Run prod release-gate drill with same baseline",
+    "Attach final incident-free log review"
+  ],
+  "evidence_links": [
+    "dashboard://staging/slo/2026-05-20",
+    "log://staging/drill/2026-05-20"
+  ],
+  "approvals": {
+    "runtime_owner": "gavinzhang",
+    "governance_owner": "ops-governance",
+    "quality_owner": "qa-owner"
+  }
+}

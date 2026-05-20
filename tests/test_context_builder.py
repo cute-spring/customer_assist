@@ -2,7 +2,7 @@ import sys
 
 sys.path.insert(0, '/Users/gavinzhang/ws-ai-recharge-2026/customer_assist')
 
-from app.services.context_builder import ContextBuilder
+from app.runtime_core.context_builder import ContextBuilder
 
 
 def test_context_builder_returns_version_and_parts():

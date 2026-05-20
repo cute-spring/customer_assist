@@ -1,0 +1,48 @@
+{
+  "record_id": "drill-20260520-prod-001",
+  "environment": "prod",
+  "drill_date": "2026-05-20",
+  "executed_by": "gavinzhang",
+  "owner_role": "Oncall/infra owner",
+  "drill_type": "release_gate",
+  "scenario": "prod release gate drill with rollback readiness verification",
+  "commands_executed": [
+    "pytest -q",
+    "python scripts/run_eval.py --cases examples/eval_cases.json",
+    "POST /admin/release-gate"
+  ],
+  "observations": {
+    "vector_status_observed": "provider_primary_success",
+    "rerank_status_observed": "provider_primary_success",
+    "state_integrity_ok": true,
+    "eval_completed": true,
+    "notes": ""
+  },
+  "slo_observations": {
+    "turn_error_rate": 0.003,
+    "p95_latency_ms": 691.0,
+    "notes": "Measured from prod canary observation window"
+  },
+  "release_gate_result": {
+    "can_release": true,
+    "reason": "Prod release gate green with SLO within budget"
+  },
+  "rollback_check": {
+    "rollback_triggered": false,
+    "rollback_duration_minutes": 0.0,
+    "rollback_notes": ""
+  },
+  "passed_minimum_bar": true,
+  "followup_actions": [
+    "Continue 24h SLO watch after rollout"
+  ],
+  "evidence_links": [
+    "dashboard://prod/slo/2026-05-20",
+    "log://prod/release-gate/2026-05-20"
+  ],
+  "approvals": {
+    "runtime_owner": "gavinzhang",
+    "governance_owner": "ops-governance",
+    "quality_owner": "qa-owner"
+  }
+}

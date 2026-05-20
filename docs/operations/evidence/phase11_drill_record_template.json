@@ -1,0 +1,44 @@
+{
+  "record_id": "drill-YYYYMMDD-001",
+  "environment": "local-dev",
+  "drill_date": "2026-05-20",
+  "executed_by": "TBD (name)",
+  "owner_role": "Oncall/infra owner",
+  "drill_type": "provider_failure",
+  "scenario": "Disable provider credentials and verify fallback path",
+  "commands_executed": [
+    "EMBEDDING_PROVIDER=fallback RERANKER_PROVIDER=fallback pytest -q",
+    "python scripts/run_eval.py --cases examples/eval_cases.json"
+  ],
+  "observations": {
+    "vector_status_observed": "sqlite_vec_unavailable|success|empty_results",
+    "rerank_status_observed": "provider_error|success|empty_provider_scores",
+    "state_integrity_ok": true,
+    "eval_completed": true
+  },
+  "slo_observations": {
+    "turn_error_rate": 0.0,
+    "p95_latency_ms": 0,
+    "notes": "Fill with measured values from staging/prod run"
+  },
+  "release_gate_result": {
+    "can_release": true,
+    "reason": "No critical regressions"
+  },
+  "rollback_check": {
+    "rollback_triggered": false,
+    "rollback_duration_minutes": 0,
+    "rollback_notes": "If rollback happened, document exact steps and timings"
+  },
+  "passed_minimum_bar": true,
+  "followup_actions": [
+    "Replace TBD owner with real person",
+    "Attach links to logs/dashboard snapshots"
+  ],
+  "evidence_links": [],
+  "approvals": {
+    "runtime_owner": "TBD",
+    "governance_owner": "TBD",
+    "quality_owner": "TBD"
+  }
+}

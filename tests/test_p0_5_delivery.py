@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -28,7 +29,22 @@ def test_run_eval_outputs_required_metrics_json():
         "--cases",
         str(ROOT / "examples" / "eval_cases.json"),
     ]
-    result = subprocess.run(command, check=True, capture_output=True, text=True)
+    env = os.environ.copy()
+    env["EMBEDDING_MODE"] = "fallback"
+    env["EMBEDDING_PROVIDER"] = "fallback"
+    env["RERANKING_MODE"] = "fallback"
+    env["RERANKER_PROVIDER"] = "fallback"
+    env["OPENROUTER_API_KEY"] = ""
+    env["OPENAI_API_KEY"] = ""
+
+    result = subprocess.run(
+        command,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        env=env,
+    )
     metrics = json.loads(result.stdout)
 
     assert metrics["total_cases"] >= 1

@@ -1,0 +1,10 @@
+[
+  {"speaker": "customer", "text": "我新增收款人一直失败，提示户名不一致。"},
+  {"speaker": "agent", "text": "我来帮您确认，您填写的是银行卡开户名全称吗？"},
+  {"speaker": "customer", "text": "我填的是简称，可能不是全称。"},
+  {"speaker": "agent", "text": "这可能是原因之一。系统还有其他报错信息吗？"},
+  {"speaker": "customer", "text": "还提示校验失败，请稍后重试。"},
+  {"speaker": "agent", "text": "明白。请核对姓名空格和生僻字，并确认卡号和开户行信息。"},
+  {"speaker": "customer", "text": "我按身份证全名重填后还是失败。"},
+  {"speaker": "agent", "text": "收到，我将为您走人工复核通道并记录错误码。"}
+]

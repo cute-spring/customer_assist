@@ -1,0 +1,6 @@
+[
+  {"speaker": "customer", "text": "I lost my card this morning."},
+  {"speaker": "agent", "text": "I am sorry that happened. We should freeze the card immediately."},
+  {"speaker": "customer", "text": "Please freeze it now."},
+  {"speaker": "agent", "text": "Done. Your card is frozen and I can help you request a replacement."}
+]

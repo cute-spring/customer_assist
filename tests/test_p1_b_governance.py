@@ -3,8 +3,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.services.confusion_matrix_service import ConfusionMatrixService
-from app.services.release_gate_service import ReleaseGateService
+from app.quality_feedback_loop.confusion_matrix_service import ConfusionMatrixService
+from app.quality_feedback_loop.release_gate_service import ReleaseGateService
 
 
 def _valid_intent(intent_id: str, *, risk_level: str = "medium", compliance_notes: list[str] | None = None) -> dict:
@@ -61,8 +61,11 @@ def test_confusion_matrix_aggregates_eval_failures_and_wrong_intent_feedback():
 def test_release_gate_blocks_on_config_quality_overlap_eval_and_compliance_rules():
     intent = _valid_intent("draft_high_risk", risk_level="high", compliance_notes=[])
     body = ReleaseGateService().evaluate(
-        intents=[{**intent, "status": "broken"}],
         candidate_intent=intent,
+        validation={
+            "validation_passed": False,
+            "errors": ["draft_high_risk: invalid status"],
+        },
         quality_review={
             "quality_score": 74,
             "similar_existing_intents": [
@@ -90,8 +93,8 @@ def test_release_gate_passes_when_all_rules_are_satisfied():
         compliance_notes=["Verify identity before disclosing account status."],
     )
     body = ReleaseGateService().evaluate(
-        intents=[intent],
         candidate_intent=intent,
+        validation={"validation_passed": True, "errors": []},
         quality_review={
             "quality_score": 88,
             "similar_existing_intents": [

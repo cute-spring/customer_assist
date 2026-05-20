@@ -29,5 +29,25 @@
   ],
   "transfer_recipient_issue": [
     "收款人添加不了"
+  ],
+  "card_payment_declined_repeated": [
+    "连续被拒",
+    "交易受限"
+  ],
+  "lost_card_emergency_freeze": [
+    "卡丢了",
+    "紧急冻结"
+  ],
+  "password_reset_sms_not_received": [
+    "收不到验证码",
+    "短信没收到"
+  ],
+  "recipient_name_mismatch": [
+    "户名不一致",
+    "姓名校验失败"
+  ],
+  "transfer_pending_timeout": [
+    "一直处理中",
+    "没到账"
   ]
 }

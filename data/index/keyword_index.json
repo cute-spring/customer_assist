@@ -129,5 +129,80 @@
     "exclusion_keywords": [
       "安全风险"
     ]
+  },
+  "card_payment_declined_repeated": {
+    "keywords": [
+      "刷卡",
+      "被拒",
+      "交易受限",
+      "POS"
+    ],
+    "strong_triggers": [
+      "连续被拒",
+      "交易受限"
+    ],
+    "exclusion_keywords": [
+      "密码重置"
+    ]
+  },
+  "lost_card_emergency_freeze": {
+    "keywords": [
+      "丢卡",
+      "遗失",
+      "冻结",
+      "盗刷"
+    ],
+    "strong_triggers": [
+      "卡丢了",
+      "紧急冻结"
+    ],
+    "exclusion_keywords": [
+      "限额"
+    ]
+  },
+  "password_reset_sms_not_received": {
+    "keywords": [
+      "密码重置",
+      "验证码",
+      "短信",
+      "收不到"
+    ],
+    "strong_triggers": [
+      "收不到验证码",
+      "短信没收到"
+    ],
+    "exclusion_keywords": [
+      "转账失败"
+    ]
+  },
+  "recipient_name_mismatch": {
+    "keywords": [
+      "收款人",
+      "户名不一致",
+      "姓名校验",
+      "添加失败"
+    ],
+    "strong_triggers": [
+      "户名不一致",
+      "姓名校验失败"
+    ],
+    "exclusion_keywords": [
+      "新设备登录"
+    ]
+  },
+  "transfer_pending_timeout": {
+    "keywords": [
+      "处理中",
+      "未到账",
+      "跨行",
+      "延迟"
+    ],
+    "strong_triggers": [
+      "一直处理中",
+      "没到账"
+    ],
+    "exclusion_keywords": [
+      "密码"
+    ]
   }
 }

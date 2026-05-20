@@ -2,7 +2,7 @@ import sys
 
 sys.path.insert(0, '/Users/gavinzhang/ws-ai-recharge-2026/customer_assist')
 
-from app.services.intent_decision_lite import IntentDecisionLite
+from app.runtime_core.decision.intent_decision_lite import IntentDecisionLite
 
 
 def test_switch_only_when_delta_or_strong_trigger():

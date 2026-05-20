@@ -2,7 +2,7 @@ import sys
 
 sys.path.insert(0, '/Users/gavinzhang/ws-ai-recharge-2026/customer_assist')
 
-from app.services.candidate_merger import CandidateMerger
+from app.runtime_core.recall.candidate_merger import CandidateMerger
 
 
 def test_candidate_merger_merges_and_filters_inactive():

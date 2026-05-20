@@ -8,9 +8,9 @@ from fastapi.testclient import TestClient
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.main import app
-from app.services.intent_recommendation_service import IntentRecommendationService
-from app.services.model_experiment_service import ModelExperimentService
-from app.services.slot_quality_review_service import SlotQualityReviewService
+from app.intent_ops_governance.review.slot_quality_review_service import SlotQualityReviewService
+from app.quality_feedback_loop.intent_recommendation_service import IntentRecommendationService
+from app.quality_feedback_loop.model_experiment_service import ModelExperimentService
 
 
 def test_business_friendly_editor_can_save_draft_and_review_it():

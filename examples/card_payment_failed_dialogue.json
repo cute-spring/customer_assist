@@ -1,0 +1,6 @@
+[
+  {"speaker": "customer", "text": "My card payment keeps failing."},
+  {"speaker": "agent", "text": "I can help with that. Did you receive any error message?"},
+  {"speaker": "customer", "text": "It says transaction declined."},
+  {"speaker": "agent", "text": "Thanks. I will check recent declines and card status now."}
+]

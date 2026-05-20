@@ -12,6 +12,15 @@ const state = {
   transcript: [],
   latestResponse: null,
   loading: false,
+  sampleTurnIndex: 0,
+  activeSampleId: null,
+  sampleDialogues: [
+    {
+      id: "built_in_default",
+      name: "Built-in Default",
+      turns: SAMPLE_DIALOGUE,
+    },
+  ],
 };
 
 const els = {
@@ -23,6 +32,12 @@ const els = {
   createSession: document.getElementById("create-session"),
   sendTurn: document.getElementById("send-turn"),
   loadSample: document.getElementById("load-sample"),
+  samplePrevTurn: document.getElementById("sample-prev-turn"),
+  sampleNextTurn: document.getElementById("sample-next-turn"),
+  sampleDialogueSelect: document.getElementById("sample-dialogue-select"),
+  sampleName: document.getElementById("sample-name"),
+  sampleJson: document.getElementById("sample-json"),
+  addSample: document.getElementById("add-sample"),
   stateVersion: document.getElementById("state-version"),
   primaryIntent: document.getElementById("primary-intent"),
   confidence: document.getElementById("confidence"),
@@ -35,9 +50,13 @@ const els = {
   relatedKnowledge: document.getElementById("related-knowledge"),
   complianceNotes: document.getElementById("compliance-notes"),
   queryText: document.getElementById("query-text"),
+  vectorStatus: document.getElementById("vector-status"),
+  vectorError: document.getElementById("vector-error"),
   keywordCandidates: document.getElementById("keyword-candidates"),
   vectorCandidates: document.getElementById("vector-candidates"),
   mergedCandidates: document.getElementById("merged-candidates"),
+  rerankStatus: document.getElementById("rerank-status"),
+  rerankError: document.getElementById("rerank-error"),
   rerankedCandidates: document.getElementById("reranked-candidates"),
   whySelected: document.getElementById("why-selected"),
   whyNotOthers: document.getElementById("why-not-others"),
@@ -48,6 +67,17 @@ const els = {
 
 function setStatus(message) {
   els.status.textContent = message;
+}
+
+function setUiBusy(isBusy) {
+  const disabled = Boolean(isBusy);
+  els.createSession.disabled = disabled;
+  els.sendTurn.disabled = disabled;
+  els.loadSample.disabled = disabled;
+  els.samplePrevTurn.disabled = disabled;
+  els.sampleNextTurn.disabled = disabled;
+  els.sampleDialogueSelect.disabled = disabled;
+  els.addSample.disabled = disabled;
 }
 
 function renderList(el, items, formatter = (item) => item) {
@@ -75,6 +105,45 @@ function renderTranscript() {
   });
 }
 
+function renderSampleDialogueOptions() {
+  els.sampleDialogueSelect.innerHTML = state.sampleDialogues
+    .map((sample, idx) => `<option value="${idx}">${sample.name}</option>`)
+    .join("");
+}
+
+function validateTurns(payload) {
+  if (!Array.isArray(payload) || payload.length === 0) {
+    throw new Error("Sample must be a non-empty JSON array.");
+  }
+  for (const turn of payload) {
+    if (!turn || typeof turn !== "object") {
+      throw new Error("Each turn must be an object.");
+    }
+    if (typeof turn.speaker !== "string" || !turn.speaker.trim()) {
+      throw new Error("Each turn requires a non-empty speaker string.");
+    }
+    if (typeof turn.text !== "string" || !turn.text.trim()) {
+      throw new Error("Each turn requires a non-empty text string.");
+    }
+  }
+  return payload;
+}
+
+async function loadSampleDialoguesFromApi() {
+  const response = await fetch(`${API_BASE}/samples/dialogues`);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  const data = await response.json();
+  const remote = (data.samples || []).map((item) => ({
+    id: item.id,
+    name: `${item.name} (${item.turn_count} turns)`,
+    turns: item.turns,
+  }));
+  state.sampleDialogues = [state.sampleDialogues[0], ...remote];
+  renderSampleDialogueOptions();
+}
+
 function renderResponse() {
   const response = state.latestResponse;
   if (!response) {
@@ -90,9 +159,13 @@ function renderResponse() {
     renderList(els.relatedKnowledge, []);
     renderList(els.complianceNotes, []);
     els.queryText.textContent = "-";
+    els.vectorStatus.textContent = "-";
+    els.vectorError.textContent = "-";
     renderList(els.keywordCandidates, []);
     renderList(els.vectorCandidates, []);
     renderList(els.mergedCandidates, []);
+    els.rerankStatus.textContent = "-";
+    els.rerankError.textContent = "-";
     renderList(els.rerankedCandidates, []);
     renderList(els.whySelected, []);
     renderList(els.whyNotOthers, []);
@@ -102,9 +175,9 @@ function renderResponse() {
     return;
   }
 
-  const conv = response.conversation_state;
-  const assist = response.agent_assist;
-  const debug = response.debug;
+  const conv = response.conversation_state || {};
+  const assist = response.agent_assist || {};
+  const debug = response.debug || {};
   const primaryIntent = conv.current_primary_intent || {};
 
   els.stateVersion.textContent = String(response.state_version);
@@ -126,6 +199,8 @@ function renderResponse() {
   renderList(els.complianceNotes, assist.compliance_notes || []);
 
   els.queryText.textContent = debug.query_text || "-";
+  els.vectorStatus.textContent = debug.vector_status || "-";
+  els.vectorError.textContent = debug.vector_error || "-";
   renderList(els.keywordCandidates, debug.keyword_candidates || [], (item) => {
     return `<code>${item.intent_id}</code> score=${item.keyword_score}`;
   });
@@ -135,6 +210,8 @@ function renderResponse() {
   renderList(els.mergedCandidates, debug.merged_candidates || [], (item) => {
     return `<code>${item.intent_id}</code> recall=${item.recall_score}`;
   });
+  els.rerankStatus.textContent = debug.rerank_status || "-";
+  els.rerankError.textContent = debug.rerank_error || "-";
   renderList(els.rerankedCandidates, debug.reranked_candidates || [], (item) => {
     return `<code>${item.intent_id}</code> rerank=${item.rerank_score}`;
   });
@@ -144,7 +221,8 @@ function renderResponse() {
   });
   renderList(els.debugMissingSlots, conv.missing_slots || []);
   els.switchReason.textContent = debug.switch_reason || "-";
-  els.transcriptFlag.textContent = String(debug.full_transcript_sent_to_model);
+  const transcriptFlag = debug.full_transcript_sent_to_model;
+  els.transcriptFlag.textContent = transcriptFlag == null ? "-" : String(transcriptFlag);
 }
 
 async function createSession() {
@@ -174,35 +252,117 @@ async function sendTurn(turn) {
   }
 
   state.loading = true;
-  setStatus("Analyzing turn...");
-  state.transcript.push(payload);
-  renderTranscript();
+  setUiBusy(true);
+  try {
+    setStatus("Analyzing turn...");
+    state.transcript.push(payload);
+    renderTranscript();
 
-  const response = await fetch(`${API_BASE}/sessions/${state.sessionId}/turns`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const data = await response.json();
-  state.latestResponse = data;
-  renderResponse();
-  state.loading = false;
-  setStatus("Turn analyzed.");
-  if (!turn) {
-    els.text.value = "";
+    const response = await fetch(`${API_BASE}/sessions/${state.sessionId}/turns`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.detail || `HTTP ${response.status}`);
+    }
+    state.latestResponse = data;
+    renderResponse();
+    setStatus("Turn analyzed.");
+    if (!turn) {
+      els.text.value = "";
+    }
+  } finally {
+    state.loading = false;
+    setUiBusy(false);
   }
 }
 
 async function loadSampleDialogue() {
-  setStatus("Running sample dialogue...");
-  if (!state.sessionId) {
-    await createSession();
+  const selected = state.sampleDialogues[Number(els.sampleDialogueSelect.value)];
+  if (!selected) {
+    setStatus("Please select a sample dialogue first.");
+    return;
   }
-  for (const turn of SAMPLE_DIALOGUE) {
-    await sendTurn(turn);
-    await new Promise((resolve) => window.setTimeout(resolve, 220));
+  await createSession();
+  state.activeSampleId = selected.id;
+  state.sampleTurnIndex = 0;
+  setStatus(`Sample loaded: ${selected.name}. Use Next Turn to continue.`);
+}
+
+async function playNextSampleTurn() {
+  const selected = state.sampleDialogues[Number(els.sampleDialogueSelect.value)];
+  if (!selected) {
+    setStatus("Please select a sample dialogue first.");
+    return;
   }
-  setStatus("Sample dialogue finished.");
+  if (state.activeSampleId !== selected.id || !state.sessionId) {
+    await loadSampleDialogue();
+  }
+  if (state.sampleTurnIndex >= selected.turns.length) {
+    setStatus("Sample complete. No more turns.");
+    return;
+  }
+
+  const turn = selected.turns[state.sampleTurnIndex];
+  await sendTurn(turn);
+  state.sampleTurnIndex += 1;
+  if (state.sampleTurnIndex >= selected.turns.length) {
+    setStatus("Sample complete.");
+    return;
+  }
+  setStatus(`Moved to turn ${state.sampleTurnIndex}/${selected.turns.length}.`);
+}
+
+async function playPreviousSampleTurn() {
+  const selected = state.sampleDialogues[Number(els.sampleDialogueSelect.value)];
+  if (!selected) {
+    setStatus("Please select a sample dialogue first.");
+    return;
+  }
+  if (state.activeSampleId !== selected.id || !state.sessionId) {
+    await loadSampleDialogue();
+    setStatus("At start of sample.");
+    return;
+  }
+  if (state.sampleTurnIndex === 0) {
+    setStatus("Already at the first turn.");
+    return;
+  }
+
+  const targetIndex = state.sampleTurnIndex - 1;
+  await createSession();
+  state.activeSampleId = selected.id;
+  state.sampleTurnIndex = 0;
+  for (let i = 0; i < targetIndex; i += 1) {
+    await sendTurn(selected.turns[i]);
+    state.sampleTurnIndex += 1;
+  }
+  setStatus(`Moved back. Current turn ${state.sampleTurnIndex}/${selected.turns.length}.`);
+}
+
+function addSampleDialogue() {
+  const name = (els.sampleName.value || "").trim();
+  if (!name) {
+    throw new Error("Enter a sample name.");
+  }
+  const raw = (els.sampleJson.value || "").trim();
+  if (!raw) {
+    throw new Error("Paste sample JSON first.");
+  }
+  const parsed = JSON.parse(raw);
+  const turns = validateTurns(parsed);
+  state.sampleDialogues.push({
+    id: `custom_${Date.now()}`,
+    name: `${name} (${turns.length} turns)`,
+    turns,
+  });
+  renderSampleDialogueOptions();
+  els.sampleDialogueSelect.value = String(state.sampleDialogues.length - 1);
+  els.sampleName.value = "";
+  els.sampleJson.value = "";
+  setStatus("Custom sample added.");
 }
 
 els.createSession.addEventListener("click", () => {
@@ -217,5 +377,24 @@ els.loadSample.addEventListener("click", () => {
   loadSampleDialogue().catch((error) => setStatus(`Sample error: ${error.message}`));
 });
 
+els.sampleNextTurn.addEventListener("click", () => {
+  playNextSampleTurn().catch((error) => setStatus(`Next turn error: ${error.message}`));
+});
+
+els.samplePrevTurn.addEventListener("click", () => {
+  playPreviousSampleTurn().catch((error) => setStatus(`Previous turn error: ${error.message}`));
+});
+
+els.addSample.addEventListener("click", () => {
+  try {
+    addSampleDialogue();
+  } catch (error) {
+    setStatus(`Add sample error: ${error.message}`);
+  }
+});
+
 renderTranscript();
 renderResponse();
+renderSampleDialogueOptions();
+setUiBusy(false);
+loadSampleDialoguesFromApi().catch((error) => setStatus(`Sample list error: ${error.message}`));

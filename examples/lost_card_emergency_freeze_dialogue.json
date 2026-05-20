@@ -1,0 +1,10 @@
+[
+  {"speaker": "customer", "text": "我的银行卡刚刚丢了，怕被盗刷。"},
+  {"speaker": "agent", "text": "先别担心，我先帮您做紧急冻结。请问是借记卡还是信用卡？"},
+  {"speaker": "customer", "text": "借记卡，今天下午大概三点丢的。"},
+  {"speaker": "agent", "text": "好的，您现在能看到是否有异常交易提醒吗？"},
+  {"speaker": "customer", "text": "有一笔我不认识的小额消费。"},
+  {"speaker": "agent", "text": "收到，我会先冻结并登记风险交易申诉。您是否需要同时申请补卡？"},
+  {"speaker": "customer", "text": "需要，最好尽快补卡。"},
+  {"speaker": "agent", "text": "没问题，我将为您提交补卡并告知预计寄送时效。"}
+]
